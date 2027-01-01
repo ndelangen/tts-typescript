@@ -6,7 +6,8 @@
   "scripts": {
     "convert": "tsx watch ./src/index.ts",
     "compile": "tstl",
-    "test": "tsc -p . && node --test scripts/check-api.test.cjs scripts/check-calls.test.cjs",
+    "build:module": "node scripts/build-module.cjs",
+    "test": "tsc -p . && node scripts/build-module.cjs --check && tsc -p test/module && node --test scripts/check-api.test.cjs scripts/check-calls.test.cjs",
     "lint": "prettier --check .",
     "lint:fix": "prettier --write .",
     "posttest": "node scripts/check-examples.cjs",
@@ -20,6 +21,7 @@
   "author": "",
   "files": [
     "index.d.ts",
+    "module.d.ts",
     "types/**/*.d.ts"
   ],
   "license": "MIT",
