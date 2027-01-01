@@ -1,0 +1,12 @@
+{
+  "files": ["module.ts"],
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["EsNext"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "types": []
+  }
+}

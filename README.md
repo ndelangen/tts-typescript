@@ -68,8 +68,24 @@ script or `TTSEvents` for completion across both kinds of script.
   appear on the [API website](https://api.tabletopsimulator.com/). In TTS, open
   **Help > Scripting API** for the reference that matches your installation.
 
+### Outside the game
+
+`tts-types` declares the game's API as globals, for scripts that run in the game. Code that
+runs elsewhere, such as a test that drives a simulated table from Node, can import the same
+declarations as a module without declaring any globals:
+
+```ts
+import type * as tts from 'tts-types/module';
+
+declare const game: typeof tts;
+const board: tts.GObject | undefined = game.getObjectFromGUID('abc001');
+```
+
+`module.d.ts` is generated from the declaration files. Run `npm run build:module` after
+changing them. `npm test` fails when it is out of date.
+
 ### Development
 
-Run `npm ci`, then `npm test`. The tests compile each TypeScript example in the
+Run `npm ci`, then `npm test`. The tests check that `module.d.ts` is current and compile each TypeScript example in the
 declarations as a separate script. Run `npm run compile` to inspect the generated
 Lua for the tests in `build/test`.
